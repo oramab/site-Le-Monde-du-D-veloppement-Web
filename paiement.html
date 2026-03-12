@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Paiement sécurisé</title>
+
+<link rel="stylesheet" href="style-paiement.css">
+
+</head>
+
+
+<body>
+
+<header class="pay-header">
+
+<h1>Paiement sécurisé</h1>
+
+<p>Web Dev Store — Massoun Mohamed Amine — 2GTA</p>
+
+</header>
+
+
+<section class="pay-wrapper">
+
+
+<div class="product-summary">
+
+<h2>Résumé de la commande</h2>
+
+<div class="product-box">
+
+<h3 id="product-name">Produit</h3>
+
+<p class="price" id="product-price">0€</p>
+
+</div>
+
+</div>
+
+
+<div class="payment-form">
+
+<h2>Informations de paiement</h2>
+
+<form action="confirmation.html">
+
+<label>Nom sur la carte</label>
+<input type="text" placeholder="Nom complet" required>
+
+
+<label>Numéro de carte</label>
+<input type="text" placeholder="1234 5678 9012 3456" required>
+
+
+<div class="card-row">
+
+<div>
+
+<label>Date d'expiration</label>
+<input type="text" placeholder="MM / AA" required>
+
+</div>
+
+<div>
+
+<label>CVV</label>
+<input type="text" placeholder="123" required>
+
+</div>
+
+</div>
+
+
+<label>Email</label>
+<input type="email" placeholder="email@example.com" required>
+
+
+<div class="payment-methods">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg">
+
+</div>
+
+
+<button class="pay-button">
+
+Payer maintenant
+
+</button>
+
+</form>
+
+</div>
+
+
+</section>
+
+
+<footer class="site-footer">
+
+<p>© 2025 Web Dev Store</p>
+
+</footer>
+
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const produit = params.get("produit");
+const prix = params.get("prix");
+
+if(produit && prix){
+
+document.getElementById("product-name").textContent = produit;
+document.getElementById("product-price").textContent = prix + "€";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

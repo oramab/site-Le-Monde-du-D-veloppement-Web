@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Panier</title>
+
+<link rel="stylesheet" href="style-panier.css">
+
+</head>
+
+
+<body>
+
+<header class="cart-header">
+
+<h1>Votre panier</h1>
+
+<a href="shop.html" class="back-button">Retour boutique</a>
+
+</header>
+
+
+<section class="cart-container">
+
+<div class="cart-item">
+
+<h2 id="nom-produit">Produit sélectionné</h2>
+
+<p class="description">Formation ajoutée au panier</p>
+
+<p class="price" id="prix-produit">0€</p>
+
+<a id="pay-link" class="pay-button">Procéder au paiement</a>
+</div>
+
+</section>
+
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const produit = params.get("produit");
+const prix = params.get("prix");
+
+if(produit && prix){
+
+document.getElementById("nom-produit").textContent = produit;
+
+document.getElementById("prix-produit").textContent = prix + "€";
+
+const payLink = document.getElementById("pay-link");
+
+payLink.href =
+"paiement.html?produit=" + encodeURIComponent(produit) + "&prix=" + prix;
+
+}
+
+</script>
+
+<footer class="site-footer">
+<p>© 2025 Web Dev Store</p>
+</footer>
+
+
+</body>
+
+</html>
